@@ -10,6 +10,7 @@ export type Experience = {
   period: string;
   summary: string;
   technologies?: string[];
+  progression?: string[];
 };
 
 export type CaseStudy = {
@@ -96,7 +97,8 @@ export const portfolio = {
       role: "Principal Software Engineer",
       period: "Sep 2021—Jul 2026",
       summary:
-        "Progressed through senior engineering roles to lead architecture for cloud-native, multi-tenant platforms. Shaped technical strategy, delivered end-to-end systems, and mentored a team of six engineers.",
+        "Earned two promotions while leading architecture for cloud-native, multi-tenant platforms. Shaped technical strategy, delivered end-to-end systems, and mentored a team of six engineers.",
+      progression: ["Software Engineer 2", "Senior Software Engineer", "Principal Software Engineer"],
       technologies: ["Go", "NATS", "PostgreSQL", "Kubernetes", "React", "TypeScript"],
     },
     {

@@ -43,13 +43,12 @@ export default function Home() {
             <figure className="portrait">
               <div className="portrait__frame">
                 <Image
-                  src="/michael-pruss-portrait.jpg"
+                  src="/michael-pruss-cutout.png"
                   alt="Portrait of Michael Pruss"
                   fill
                   priority
                   sizes="(max-width: 780px) 92vw, (max-width: 1050px) 42vw, 38rem"
                 />
-                <div className="portrait__marker" aria-hidden="true"><span /><span /><span /></div>
               </div>
               <figcaption>
                 <span>Michael Pruss / 2026</span>
@@ -104,6 +103,19 @@ export default function Home() {
                 </div>
                 <div className="timeline__detail">
                   <p>{item.summary}</p>
+                  {"progression" in item && item.progression && (
+                    <div className="promotion-path">
+                      <p>Promotion path</p>
+                      <ol aria-label={`Promotions at ${item.company}`}>
+                        {item.progression.map((role, roleIndex) => (
+                          <li key={role}>
+                            <span>{String(roleIndex + 1).padStart(2, "0")}</span>
+                            <strong>{role}</strong>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
                   {item.technologies && (
                     <ul className="tag-list" aria-label={`${item.company} technologies`}>
                       {item.technologies.map((technology) => <li key={technology}>{technology}</li>)}
