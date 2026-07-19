@@ -61,11 +61,14 @@
   .monogram { width: fit-content; font: 600 1.35rem/1 var(--font-display); letter-spacing: -.04em; }
   .monogram span { color: var(--accent); }
   .desktop-nav { display: flex; align-items: center; gap: 2rem; }
-  .desktop-nav a, .header-contact { font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+  .desktop-nav a, .header-contact, .header-github { font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
   .desktop-nav a { position: relative; color: var(--muted); }
   .desktop-nav a::after { content: ""; position: absolute; inset: auto 0 -.35rem; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
   .desktop-nav a:hover::after, .desktop-nav a:focus-visible::after { transform: scaleX(1); }
-  .header-contact { justify-self: end; display: flex; align-items: center; gap: .65rem; }
+  .header-actions { justify-self: end; display: flex; align-items: center; gap: 1.5rem; }
+  .header-github { color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .header-github:hover { border-color: var(--accent); }
+  .header-contact { display: flex; align-items: center; gap: .65rem; }
   .header-contact svg, .text-link svg, .button svg, .contact__email svg { width: 1.1rem; transition: transform .25s ease; }
   .header-contact:hover svg, .text-link:hover svg, .button:hover svg, .contact__email:hover svg { transform: translateX(.3rem); }
   .mobile-nav { display: none; }
@@ -219,7 +222,7 @@
     html { scroll-padding-top: 4.5rem; }
     .site-header { height: 4.5rem; }
     .site-header__inner { grid-template-columns: 1fr auto; }
-    .desktop-nav, .header-contact { display: none; }
+    .desktop-nav, .header-actions { display: none; }
     .mobile-nav { display: block; justify-self: end; }
     .mobile-nav summary { width: 2.4rem; height: 2.4rem; list-style: none; display: grid; align-content: center; gap: .4rem; cursor: pointer; }
     .mobile-nav summary::-webkit-details-marker { display: none; }
@@ -228,6 +231,7 @@
     .mobile-nav[open] summary span:last-child { transform: translateY(-.2rem) rotate(-45deg); }
     .mobile-nav nav { position: fixed; inset: 4.5rem 0 auto; min-height: calc(100svh - 4.5rem); padding: 3rem 1rem; background: var(--paper); border-top: 1px solid var(--line); display: flex; flex-direction: column; }
     .mobile-nav nav a { padding: 1rem 0; border-bottom: 1px solid var(--line); font: 430 2.5rem/1.1 var(--font-display); }
+    .mobile-nav nav .mobile-nav__github { color: var(--accent); }
     .hero { padding-top: 4.5rem; }
     .hero__grid { grid-template-columns: 1fr; padding-block: 3rem 1.5rem; }
     .hero h1 { font-size: clamp(3.8rem, 15vw, 6.5rem); }
